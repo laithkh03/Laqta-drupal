@@ -1,0 +1,10 @@
+name: Laqta Reporting
+type: module
+description: 'Admin dashboards, retailer analytics, and platform statistics.'
+core_version_requirement: ^9
+package: Laqta
+version: 0.1.0
+dependencies:
+  - laqta_core:laqta_core
+  - laqta_catalog:laqta_catalog
+  - laqta_retailer:laqta_retailer

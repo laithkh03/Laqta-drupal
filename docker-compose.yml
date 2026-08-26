@@ -1,0 +1,56 @@
+# Laqta Drupal — local development stack (independent from C:\Laqta)
+# Postgres uses port 5433 to avoid conflicting with the reference Laqta project (5432).
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: laqta_drupal_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-drupal}
+      POSTGRES_USER: ${POSTGRES_USER:-drupal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-drupal}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - laqta_drupal_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-drupal} -d ${POSTGRES_DB:-drupal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: laqta_drupal_php
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DRUPAL_DB_HOST: postgres
+      DRUPAL_DB_PORT: "5432"
+      DRUPAL_DB_NAME: ${POSTGRES_DB:-drupal}
+      DRUPAL_DB_USER: ${POSTGRES_USER:-drupal}
+      DRUPAL_DB_PASSWORD: ${POSTGRES_PASSWORD:-drupal}
+      DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:-local-dev-hash-salt-change-in-production}
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+
+  web:
+    image: nginx:1.25-alpine
+    container_name: laqta_drupal_web
+    restart: unless-stopped
+    depends_on:
+      - php
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  laqta_drupal_postgres_data:

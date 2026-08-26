@@ -1,0 +1,6 @@
+name: Laqta Core
+type: module
+description: 'Foundation services, shared utilities, and cross-module integration for Laqta on Drupal.'
+core_version_requirement: ^9
+package: Laqta
+version: 0.1.0

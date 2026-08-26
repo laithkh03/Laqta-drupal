@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Laqta Core module hooks.
+ */
+
+/**
+ * Implements hook_help().
+ */
+function laqta_core_help($route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match) {
+  if ($route_name === 'help.page.laqta_core') {
+    return t('Core foundation for the Laqta Drupal platform.');
+  }
+}

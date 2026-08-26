@@ -1,0 +1,8 @@
+name: Laqta
+type: theme
+description: 'Public storefront and account theme for Laqta.'
+core_version_requirement: ^9
+base theme: stable9
+version: 0.1.0
+libraries:
+  - laqta_theme/global

@@ -1,0 +1,35 @@
+# Dependencies
+/vendor/
+
+# Drupal site files
+/web/sites/*/settings.php
+/web/sites/*/settings.local.php
+/web/sites/*/services.yml
+/web/sites/*/files/
+/web/sites/*/private/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Composer
+auth.json
+
+# PHPUnit
+/phpunit.xml
+/.phpunit.result.cache
+
+# Drush
+/drush/contrib/
+
+# Node (if themes use npm)
+node_modules/

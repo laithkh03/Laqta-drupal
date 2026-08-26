@@ -1,0 +1,10 @@
+name: Laqta Account
+type: module
+description: 'Customer account: favorites, alerts, shopping lists, cart, follows.'
+core_version_requirement: ^9
+package: Laqta
+version: 0.1.0
+dependencies:
+  - laqta_core:laqta_core
+  - laqta_catalog:laqta_catalog
+  - laqta_features:laqta_features

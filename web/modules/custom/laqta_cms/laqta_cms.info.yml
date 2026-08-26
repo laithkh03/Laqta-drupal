@@ -1,0 +1,8 @@
+name: Laqta CMS
+type: module
+description: 'Site content, settings, media, locations, and bilingual CMS patterns.'
+core_version_requirement: ^9
+package: Laqta
+version: 0.1.0
+dependencies:
+  - laqta_core:laqta_core

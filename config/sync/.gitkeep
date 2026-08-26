@@ -1,0 +1,3 @@
+# Exported Drupal configuration (config/sync).
+# Export after enabling modules and configuring the site:
+#   docker compose exec php drush --root=/var/www/html/web cex -y

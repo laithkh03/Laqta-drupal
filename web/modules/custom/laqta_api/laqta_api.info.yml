@@ -1,0 +1,9 @@
+name: Laqta API
+type: module
+description: 'JSON:API extensions and custom REST endpoints for Laqta business operations.'
+core_version_requirement: ^9
+package: Laqta
+version: 0.1.0
+dependencies:
+  - drupal:jsonapi
+  - laqta_core:laqta_core
