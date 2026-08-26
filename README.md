@@ -148,6 +148,8 @@ laqta-drupal/
 
 This repository is rooted at `C:\laqta-drupal`. It is **not** nested inside `C:\Laqta`.
 
+Remote: [https://github.com/laithkh03/Laqta-drupal.git](https://github.com/laithkh03/Laqta-drupal.git)
+
 ```bash
 git rev-parse --show-toplevel
 # Expected: C:/laqta-drupal

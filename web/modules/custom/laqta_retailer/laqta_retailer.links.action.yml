@@ -1,0 +1,5 @@
+entity.laqta_retailer.add_form:
+  route_name: entity.laqta_retailer.add_form
+  title: 'Add retailer'
+  appears_on:
+    - entity.laqta_retailer.collection

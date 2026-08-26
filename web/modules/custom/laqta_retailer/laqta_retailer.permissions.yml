@@ -1,0 +1,11 @@
+administer laqta retailers:
+  title: 'Administer Laqta retailers'
+  restrict access: true
+
+manage laqta retailers:
+  title: 'Manage Laqta retailers'
+  description: 'Create, edit, and delete retailer records.'
+
+view laqta retailers:
+  title: 'View Laqta retailers'
+  description: 'View retailer records on the public site.'

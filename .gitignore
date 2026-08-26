@@ -27,6 +27,7 @@ auth.json
 # PHPUnit
 /phpunit.xml
 /.phpunit.result.cache
+/web/sites/simpletest/
 
 # Drush
 /drush/contrib/

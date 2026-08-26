@@ -1,0 +1,5 @@
+laqta_retailer.admin:
+  title: 'Retailers'
+  route_name: entity.laqta_retailer.collection
+  parent: system.admin_content
+  weight: 5

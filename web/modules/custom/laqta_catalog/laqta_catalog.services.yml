@@ -1,0 +1,7 @@
+services:
+  laqta_catalog.product_normalizer:
+    class: Drupal\laqta_catalog\Service\ProductNormalizer
+
+  laqta_catalog.offer_validator:
+    class: Drupal\laqta_catalog\Service\OfferValidator
+    arguments: ['@entity_type.manager']

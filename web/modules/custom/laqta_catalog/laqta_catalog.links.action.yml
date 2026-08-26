@@ -1,0 +1,17 @@
+entity.laqta_brand.add_form:
+  route_name: entity.laqta_brand.add_form
+  title: 'Add brand'
+  appears_on:
+    - entity.laqta_brand.collection
+
+entity.laqta_product.add_form:
+  route_name: entity.laqta_product.add_form
+  title: 'Add product'
+  appears_on:
+    - entity.laqta_product.collection
+
+entity.laqta_offer.add_form:
+  route_name: entity.laqta_offer.add_form
+  title: 'Add offer'
+  appears_on:
+    - entity.laqta_offer.collection

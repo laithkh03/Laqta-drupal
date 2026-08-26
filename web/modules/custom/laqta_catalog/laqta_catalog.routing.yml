@@ -1,0 +1,119 @@
+entity.laqta_brand.collection:
+  path: '/admin/laqta/brands'
+  defaults:
+    _entity_list: 'laqta_brand'
+    _title: 'Brands'
+  requirements:
+    _permission: 'manage laqta brands+administer laqta catalog'
+
+entity.laqta_brand.add_form:
+  path: '/admin/laqta/brands/add'
+  defaults:
+    _entity_form: 'laqta_brand.add'
+    _title: 'Add brand'
+  requirements:
+    _permission: 'manage laqta brands+administer laqta catalog'
+
+entity.laqta_brand.edit_form:
+  path: '/admin/laqta/brands/{laqta_brand}/edit'
+  defaults:
+    _entity_form: 'laqta_brand.edit'
+    _title: 'Edit brand'
+  requirements:
+    _permission: 'manage laqta brands+administer laqta catalog'
+
+entity.laqta_brand.delete_form:
+  path: '/admin/laqta/brands/{laqta_brand}/delete'
+  defaults:
+    _entity_form: 'laqta_brand.delete'
+    _title: 'Delete brand'
+  requirements:
+    _permission: 'manage laqta brands+administer laqta catalog'
+
+entity.laqta_brand.canonical:
+  path: '/admin/laqta/brands/{laqta_brand}'
+  defaults:
+    _entity_view: 'laqta_brand'
+    _title_callback: '\Drupal\Core\Entity\Controller\EntityController::title'
+  requirements:
+    _permission: 'view laqta catalog+manage laqta brands+administer laqta catalog'
+
+entity.laqta_product.collection:
+  path: '/admin/laqta/products'
+  defaults:
+    _entity_list: 'laqta_product'
+    _title: 'Products'
+  requirements:
+    _permission: 'manage laqta products+administer laqta catalog'
+
+entity.laqta_product.add_form:
+  path: '/admin/laqta/products/add'
+  defaults:
+    _entity_form: 'laqta_product.add'
+    _title: 'Add product'
+  requirements:
+    _permission: 'manage laqta products+administer laqta catalog'
+
+entity.laqta_product.edit_form:
+  path: '/admin/laqta/products/{laqta_product}/edit'
+  defaults:
+    _entity_form: 'laqta_product.edit'
+    _title: 'Edit product'
+  requirements:
+    _permission: 'manage laqta products+administer laqta catalog'
+
+entity.laqta_product.delete_form:
+  path: '/admin/laqta/products/{laqta_product}/delete'
+  defaults:
+    _entity_form: 'laqta_product.delete'
+    _title: 'Delete product'
+  requirements:
+    _permission: 'manage laqta products+administer laqta catalog'
+
+entity.laqta_product.canonical:
+  path: '/admin/laqta/products/{laqta_product}'
+  defaults:
+    _entity_view: 'laqta_product'
+    _title_callback: '\Drupal\Core\Entity\Controller\EntityController::title'
+  requirements:
+    _permission: 'view laqta catalog+manage laqta products+administer laqta catalog'
+
+entity.laqta_offer.collection:
+  path: '/admin/laqta/offers'
+  defaults:
+    _entity_list: 'laqta_offer'
+    _title: 'Offers'
+  requirements:
+    _permission: 'manage laqta offers+administer laqta catalog'
+
+entity.laqta_offer.add_form:
+  path: '/admin/laqta/offers/add'
+  defaults:
+    _entity_form: 'laqta_offer.add'
+    _title: 'Add offer'
+  requirements:
+    _permission: 'manage laqta offers+administer laqta catalog'
+
+entity.laqta_offer.edit_form:
+  path: '/admin/laqta/offers/{laqta_offer}/edit'
+  defaults:
+    _entity_form: 'laqta_offer.edit'
+    _title: 'Edit offer'
+  requirements:
+    _permission: 'manage laqta offers+administer laqta catalog'
+
+entity.laqta_offer.delete_form:
+  path: '/admin/laqta/offers/{laqta_offer}/delete'
+  defaults:
+    _entity_form: 'laqta_offer.delete'
+    _title: 'Delete offer'
+  requirements:
+    _permission: 'manage laqta offers+administer laqta catalog'
+
+entity.laqta_offer.canonical:
+  path: '/admin/laqta/offers/{laqta_offer}'
+  defaults:
+    _entity_view: 'laqta_offer'
+    _title_callback: '\Drupal\Core\Entity\Controller\EntityController::title'
+  requirements:
+    _permission: 'manage laqta offers+administer laqta catalog'

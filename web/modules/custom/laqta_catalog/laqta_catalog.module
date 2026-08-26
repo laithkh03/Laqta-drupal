@@ -1,0 +1,64 @@
+<?php
+
+/**
+ * @file
+ * Laqta Catalog module hooks.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\laqta_catalog\BrandInterface;
+use Drupal\laqta_catalog\OfferInterface;
+use Drupal\laqta_catalog\ProductInterface;
+use Symfony\Component\Validator\Exception\ValidatorException;
+
+/**
+ * Implements hook_entity_presave().
+ */
+function laqta_catalog_entity_presave(EntityInterface $entity) {
+  if ($entity instanceof ProductInterface) {
+    \Drupal::service('laqta_catalog.product_normalizer')->normalize($entity);
+  }
+
+  if ($entity instanceof OfferInterface) {
+    try {
+      \Drupal::service('laqta_catalog.offer_validator')->validate($entity);
+    }
+    catch (ValidatorException $e) {
+      throw new \Drupal\Core\Entity\EntityStorageException($e->getMessage());
+    }
+  }
+
+  if ($entity instanceof BrandInterface) {
+    laqta_catalog_validate_unique_brand_name($entity);
+  }
+}
+
+/**
+ * Ensures brand names are unique (case-insensitive).
+ */
+function laqta_catalog_validate_unique_brand_name(BrandInterface $brand): void {
+  $name = trim($brand->getName());
+  if ($name === '') {
+    return;
+  }
+
+  $storage = \Drupal::entityTypeManager()->getStorage('laqta_brand');
+  $query = $storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('name', $name, '=');
+  if (!$brand->isNew()) {
+    $query->condition('id', $brand->id(), '<>');
+  }
+  if ($query->count()->execute() > 0) {
+    throw new \Drupal\Core\Entity\EntityStorageException('A brand with this name already exists.');
+  }
+}
+
+/**
+ * Implements hook_help().
+ */
+function laqta_catalog_help($route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match) {
+  if ($route_name === 'help.page.laqta_catalog') {
+    return t('Master catalog entities for the Laqta platform: products, brands, categories, and offers.');
+  }
+}

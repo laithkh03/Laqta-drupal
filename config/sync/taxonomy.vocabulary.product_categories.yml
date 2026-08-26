@@ -1,0 +1,10 @@
+uuid: 7a1b2c3d-4e5f-6789-abcd-ef0123456789
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: NiuPKOKc2lADaypi_EmWL-94xXMD3SA517yqGq8W_EM
+name: 'Product categories'
+vid: product_categories
+description: 'Hierarchical classification for Laqta master catalog products.'
+weight: 0

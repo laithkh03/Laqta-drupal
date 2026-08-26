@@ -1,0 +1,39 @@
+entity.laqta_retailer.collection:
+  path: '/admin/laqta/retailers'
+  defaults:
+    _entity_list: 'laqta_retailer'
+    _title: 'Retailers'
+  requirements:
+    _permission: 'manage laqta retailers'
+
+entity.laqta_retailer.add_form:
+  path: '/admin/laqta/retailers/add'
+  defaults:
+    _entity_form: 'laqta_retailer.add'
+    _title: 'Add retailer'
+  requirements:
+    _permission: 'manage laqta retailers'
+
+entity.laqta_retailer.edit_form:
+  path: '/admin/laqta/retailers/{laqta_retailer}/edit'
+  defaults:
+    _entity_form: 'laqta_retailer.edit'
+    _title: 'Edit retailer'
+  requirements:
+    _permission: 'manage laqta retailers'
+
+entity.laqta_retailer.delete_form:
+  path: '/admin/laqta/retailers/{laqta_retailer}/delete'
+  defaults:
+    _entity_form: 'laqta_retailer.delete'
+    _title: 'Delete retailer'
+  requirements:
+    _permission: 'manage laqta retailers'
+
+entity.laqta_retailer.canonical:
+  path: '/admin/laqta/retailers/{laqta_retailer}'
+  defaults:
+    _entity_view: 'laqta_retailer'
+    _title_callback: '\Drupal\Core\Entity\Controller\EntityController::title'
+  requirements:
+    _permission: 'view laqta retailers'

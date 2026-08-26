@@ -1,0 +1,31 @@
+laqta_catalog.admin:
+  title: 'Laqta catalog'
+  route_name: entity.laqta_product.collection
+  parent: system.admin_content
+  weight: 4
+
+laqta_catalog.products:
+  title: 'Products'
+  route_name: entity.laqta_product.collection
+  parent: laqta_catalog.admin
+  weight: 0
+
+laqta_catalog.brands:
+  title: 'Brands'
+  route_name: entity.laqta_brand.collection
+  parent: laqta_catalog.admin
+  weight: 1
+
+laqta_catalog.offers:
+  title: 'Offers'
+  route_name: entity.laqta_offer.collection
+  parent: laqta_catalog.admin
+  weight: 2
+
+laqta_catalog.categories:
+  title: 'Categories'
+  route_name: entity.taxonomy_vocabulary.terms_list
+  route_parameters:
+    taxonomy_vocabulary: product_categories
+  parent: laqta_catalog.admin
+  weight: 3

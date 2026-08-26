@@ -1,0 +1,27 @@
+administer laqta catalog:
+  title: 'Administer Laqta catalog'
+  restrict access: true
+
+manage laqta products:
+  title: 'Manage Laqta products'
+  description: 'Create, edit, and delete master catalog products.'
+
+manage laqta brands:
+  title: 'Manage Laqta brands'
+  description: 'Create, edit, and delete product brands.'
+
+manage laqta offers:
+  title: 'Manage Laqta offers'
+  description: 'Create, edit, and delete retailer offers.'
+
+manage laqta categories:
+  title: 'Manage Laqta product categories'
+  description: 'Manage the product category taxonomy vocabulary.'
+
+view laqta catalog:
+  title: 'View Laqta catalog'
+  description: 'View active products, brands, and categories.'
+
+view laqta offers:
+  title: 'View Laqta offers'
+  description: 'View published retailer offers.'

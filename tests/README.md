@@ -4,17 +4,19 @@ Automated tests live alongside custom modules and in this directory.
 
 ## Run (inside Docker)
 
-```bash
-docker compose exec php ./vendor/bin/phpunit -c web/core/phpunit.xml.dist \
-  --testsuite unit,kernel,functional
-```
-
-Module-specific tests:
+Kernel tests must be run from the `web/` directory so PHPUnit subprocesses can find `phpunit.xml`:
 
 ```bash
-docker compose exec php ./vendor/bin/phpunit -c web/core/phpunit.xml.dist \
-  web/modules/custom/laqta_core/tests
+docker compose exec php bash -c "cd /var/www/html/web && ../vendor/bin/phpunit -c phpunit.xml ../web/modules/custom/laqta_catalog/tests ../web/modules/custom/laqta_retailer/tests"
 ```
+
+Unit tests only:
+
+```bash
+docker compose exec php bash -c "cd /var/www/html/web && ../vendor/bin/phpunit -c phpunit.xml ../web/modules/custom/laqta_catalog/tests/src/Unit"
+```
+
+Set `SIMPLETEST_DB` in `phpunit.xml` / `web/phpunit.xml` (default: `pgsql://drupal:drupal@postgres:5432/drupal`).
 
 ## Test types (planned)
 

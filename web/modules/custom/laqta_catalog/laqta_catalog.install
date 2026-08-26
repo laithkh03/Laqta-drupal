@@ -1,0 +1,84 @@
+<?php
+
+/**
+ * @file
+ * Install, update, and uninstall hooks for Laqta Catalog.
+ */
+
+use Drupal\laqta_catalog\Entity\Brand;
+use Drupal\laqta_catalog\Entity\Offer;
+use Drupal\laqta_catalog\Entity\Product;
+use Drupal\laqta_retailer\Entity\Retailer;
+use Drupal\taxonomy\Entity\Term;
+
+/**
+ * Implements hook_install().
+ */
+function laqta_catalog_install() {
+  if (!\Drupal::state()->get('laqta_catalog.demo_data', FALSE)) {
+    laqta_catalog_seed_demo_data();
+    \Drupal::state()->set('laqta_catalog.demo_data', TRUE);
+  }
+}
+
+/**
+ * Seeds a small development dataset for manual verification.
+ */
+function laqta_catalog_seed_demo_data(): void {
+  $grocery = Term::create([
+    'vid' => 'product_categories',
+    'name' => 'Demo Grocery',
+    'description' => 'Development-only demo category. Safe to delete.',
+  ]);
+  $grocery->save();
+
+  $dairy = Term::create([
+    'vid' => 'product_categories',
+    'name' => 'Demo Dairy',
+    'parent' => ['target_id' => $grocery->id()],
+    'description' => 'Development-only demo child category.',
+  ]);
+  $dairy->save();
+
+  $brand = Brand::create([
+    'name' => 'Demo Brand Laqta',
+    'status' => 'active',
+  ]);
+  $brand->save();
+
+  $retailer = Retailer::create([
+    'name' => 'Demo Retailer Laqta',
+    'status' => 'active',
+    'approval_status' => 'approved',
+  ]);
+  $retailer->save();
+
+  $product = Product::create([
+    'name' => 'Demo Whole Milk 1L',
+    'name_ar' => 'حليب كامل الدسم ١ لتر',
+    'description' => 'Development-only demo product.',
+    'barcode' => 'DEMO-6001234567890',
+    'sku' => 'DEMO-MILK-1L',
+    'size_value' => '1.00',
+    'size_unit' => 'L',
+    'category' => ['target_id' => $dairy->id()],
+    'brand' => ['target_id' => $brand->id()],
+    'status' => 'active',
+  ]);
+  $product->save();
+
+  $offer = Offer::create([
+    'product' => ['target_id' => $product->id()],
+    'retailer' => ['target_id' => $retailer->id()],
+    'title' => 'Demo milk offer',
+    'old_price' => '1.50',
+    'new_price' => '1.20',
+    'start_date' => \Drupal::time()->getRequestTime(),
+    'source_type' => 'admin_entry',
+    'status' => 'published',
+    'confidence_score' => '1.00',
+    'confidence_level' => 'high',
+    'data_quality_status' => 'verified',
+  ]);
+  $offer->save();
+}
