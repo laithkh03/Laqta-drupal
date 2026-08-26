@@ -14,7 +14,7 @@ if (Test-Path ".env") {
 $POSTGRES_DB = if ($env:POSTGRES_DB) { $env:POSTGRES_DB } else { "drupal" }
 $POSTGRES_USER = if ($env:POSTGRES_USER) { $env:POSTGRES_USER } else { "drupal" }
 $POSTGRES_PASSWORD = if ($env:POSTGRES_PASSWORD) { $env:POSTGRES_PASSWORD } else { "drupal" }
-$WEB_PORT = if ($env:WEB_PORT) { $env:WEB_PORT } else { "8080" }
+$WEB_PORT = if ($env:WEB_PORT) { $env:WEB_PORT } else { "8081" }
 
 Write-Host "Starting containers..."
 docker compose up -d --build

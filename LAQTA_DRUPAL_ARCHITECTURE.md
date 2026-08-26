@@ -355,7 +355,7 @@ Minimum coverage before Phase A sign-off: auth, offer validation, entity access,
 - [x] Architecture document (this file)
 - [x] README with dev instructions
 - [x] Verified Drupal boots via Docker (`drush status` / HTTP 200)
-- [ ] Initial git commit in new repo only
+- [x] Initial git commit in new repo only
 - [x] Reference `C:\Laqta` unchanged
 
 ---
