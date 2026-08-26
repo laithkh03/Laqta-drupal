@@ -1,0 +1,33 @@
+---
+description: Mandatory Git branch policy — only main and dev allowed
+alwaysApply: true
+---
+
+# Laqta Drupal — Git Branch Policy
+
+Only two branches are permitted: `main` (stable) and `dev` (active development).
+
+## Rules
+
+- NEVER create branches (`feature/*`, `fix/*`, `hotfix/*`, `release/*`, `cursor/*`, etc.).
+- NEVER `git checkout -b` or `git switch -c` except when creating the allowed `dev` branch if missing.
+- All development work happens on `dev`. Do not develop on `main`.
+- Before development tasks: `git switch dev`. If on `main`, switch to `dev`.
+- If on any branch other than `main` or `dev`: STOP and switch to `dev` (or `main` when explicitly instructed).
+- Promotion flow: `dev` → review/verification → `main`. No release/feature branches.
+- If a task seems to require another branch: DO NOT create it. Stop and report.
+- Unexpected branches (not `main`/`dev`): report name, local/remote, and unique commits. Do NOT delete unless explicitly instructed.
+
+## Allowed commands
+
+`git status`, `git branch`, `git switch main|dev`, `git pull`, `git fetch`, `git add`, `git commit`, `git merge`, `git log`, `git diff`
+
+## Verification
+
+At task start and end, run:
+
+```bash
+git branch --show-current
+git branch
+git status
+```
